@@ -11,7 +11,16 @@ user_input = input("Choose an option: ").strip()
 choice = int(user_input)
 
 if choice == 1:
-    print("\nYou selected Addition")
+    num1 = float(input("\nEnter first number: ").strip())
+    num2 = float(input("Enter second number: ").strip())
+
+    result = num1 + num2
+
+    if result % 1 == 0:
+        result = int(result)
+
+    print(f"\nResult: {result}")
+    
 elif choice == 2:
     print("\nYou selected Subtraction")
 elif choice == 3:
