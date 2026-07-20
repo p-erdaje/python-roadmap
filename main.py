@@ -22,11 +22,42 @@ if choice == 1:
     print(f"\nResult: {result}")
     
 elif choice == 2:
-    print("\nYou selected Subtraction")
+    num1 = float(input("\nEnter first number: ").strip())
+    num2 = float(input("Enter second number: ").strip())
+
+    result = num1 - num2
+
+    if result % 1 == 0:
+        result = int(result)
+
+    print(f"\nResult: {result}")
+    
 elif choice == 3:
-    print("\nYou selected Multiplication")
+    num1 = float(input("\nEnter first number: ").strip())
+    num2 = float(input("Enter second number: ").strip())
+
+    result = num1 * num2
+
+    if result % 1 == 0:
+        result = int(result)
+
+    print(f"\nResult: {result}")
+    
 elif choice == 4:
-    print("\nYou selected Division")
+    num1 = float(input("\nEnter first number: ").strip())
+    num2 = float(input("Enter second number: ").strip())
+    
+    while num2 == 0:
+            print("Cannot divide by zero")
+            num2 = float(input("Enter second number: ").strip())
+             
+    result = num1 / num2
+
+    if result % 1 == 0:
+        result = int(result)
+
+    print(f"\nResult: {result}")
+    
 elif choice == 5:
     print("\nExiting calculator...")
 else:
