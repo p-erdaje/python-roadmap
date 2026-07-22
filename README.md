@@ -1,362 +1,159 @@
-\# Python Calculator (CLI)
-
-
+# Python Calculator (CLI)
 
 A simple command-line calculator built with Python.
 
+This project is part of my Python learning roadmap and focuses on practicing:
 
+- Functions
+- User input handling
+- Conditional statements
+- Loops
+- Dictionary-based function mapping
+- Code refactoring
+- Basic testing
 
-This project is part of my Python learning roadmap, focusing on:
+## Features
 
-\- Functions
+- Addition
+- Subtraction
+- Multiplication
+- Division
+- Continuous calculations until exit
+- Decimal number support
+- Negative number support
+- Dictionary-based operation dispatch
+- Division by zero handling
+- Invalid menu option handling
+- Clean and formatted output
 
-\- User input handling
-
-\- Conditional statements
-
-\- Loops
-
-\- Dictionary-based function mapping
-
-\- Code refactoring
-
-\- Basic testing
-
-
-
-\---
-
-
-
-\## Features
-
-
-
-\- Addition
-
-\- Subtraction
-
-\- Multiplication
-
-\- Division
-
-\- Continuous calculation until exit
-
-\- Decimal number support
-
-\- Negative number support
-
-\- Dictionary-based operation dispatch
-
-\- Division by zero handling
-
-\- Invalid option handling
-
-\- Clean formatted output
-
-
-
-\---
-
-
-
-\## Workflow
-
-
+## Workflow
 
 ```mermaid
-
 flowchart TD
+    A[Start] --> B[Display Menu]
+    B --> C[Get User Choice]
+    C --> D{Exit?}
 
-&#x20;   A\[Start] --> B\[Display Menu]
+    D -->|Yes| E[Exit Program]
+    D -->|No| F[Lookup Operation]
 
-&#x20;   B --> C\[Get User Choice]
+    F --> G[Get Numbers]
+    G --> H[Execute Operation]
+    H --> I{Result is None?}
 
-&#x20;   C --> D{Exit?}
+    I -->|Yes| J[Display Error]
+    I -->|No| K[Format Result]
 
-
-
-&#x20;   D -->|Yes| E\[Exit Program]
-
-&#x20;   D -->|No| F\[Lookup Operation]
-
-
-
-&#x20;   F --> G\[Get Numbers]
-
-&#x20;   G --> H\[Execute Operation]
-
-&#x20;   H --> I{Result is None?}
-
-
-
-&#x20;   I -->|Yes| J\[Display Error]
-
-&#x20;   I -->|No| K\[Format Result]
-
-
-
-&#x20;   J --> B
-
-&#x20;   K --> L\[Display Result]
-
-&#x20;   L --> B
-
+    J --> B
+    K --> L[Display Result]
+    L --> B
 ```
 
+## Getting Started
 
+### Requirements
 
-\---
+- Python 3.x
 
-
-
-\## How to Run
-
-
-
-\### Requirements
-
-
-
-\- Python 3.x
-
-
-
-\### Run the program
-
-
-
-Clone the repository:
-
-
+### Clone the repository
 
 ```bash
-
 git clone <repository-url>
-
 ```
 
-
-
-Navigate to the calculator folder:
-
-
+### Navigate to the project
 
 ```bash
-
 cd 01-calculator
-
 ```
 
-
-
-Run:
-
-
+### Run the application
 
 ```bash
-
 python main.py
-
 ```
 
-
-
-\---
-
-
-
-\## Example Output
-
-
+## Example Output
 
 ```text
-
 ==== Calculator ====
 
-
-
-1\. Addition
-
-2\. Subtraction
-
-3\. Multiplication
-
-4\. Division
-
-5\. Exit
-
-
+1. Addition
+2. Subtraction
+3. Multiplication
+4. Division
+5. Exit
 
 Choose an option: 1
 
-
-
 Enter first number: 5
-
 Enter second number: 4
 
-
-
 Result: 9
-
 ```
 
-
-
-\---
-
-
-
-\## Project Structure
-
-
+## Project Structure
 
 ```text
-
 01-calculator/
-
-│
-
 ├── main.py
-
 └── README.md
-
 ```
 
+## Concepts Practiced
 
+### Functions
 
-\---
+The calculator separates each responsibility into its own function:
 
+- `get_menu_choice()` – Displays the menu and gets the user's choice.
+- `get_numbers()` – Reads two numbers from the user.
+- `add()` – Returns the sum.
+- `subtract()` – Returns the difference.
+- `multiply()` – Returns the product.
+- `divide()` – Returns the quotient.
+- `format_result()` – Formats the output before displaying it.
 
+### Dictionary Function Mapping
 
-\## Concepts Practiced
-
-
-
-\### Functions
-
-
-
-The calculator uses separate functions for each responsibility:
-
-
-
-\- `get\_menu\_choice()` - Displays the menu and gets the user's choice.
-
-\- `get\_numbers()` - Gets two numbers from the user.
-
-\- `add()` - Performs addition.
-
-\- `subtract()` - Performs subtraction.
-
-\- `multiply()` - Performs multiplication.
-
-\- `divide()` - Performs division.
-
-\- `format\_result()` - Formats the output before displaying it.
-
-
-
-\### Dictionary Function Mapping
-
-
-
-Operations are mapped using a dictionary:
-
-
+Instead of using multiple `if` statements, operations are mapped to functions:
 
 ```python
-
 operations = {
-
-&#x20;   1: add,
-
-&#x20;   2: subtract,
-
-&#x20;   3: multiply,
-
-&#x20;   4: divide
-
+    1: add,
+    2: subtract,
+    3: multiply,
+    4: divide,
 }
-
 ```
 
+This makes the program easier to extend and maintain.
 
+## Testing
 
-This allows the program to select and execute functions dynamically.
+The following scenarios were tested:
 
+- [x] Positive numbers
+- [x] Negative numbers
+- [x] Decimal numbers
+- [x] Division by zero
+- [x] Invalid menu option
+- [x] Exit option
 
+All tests passed successfully.
 
-\---
+## Future Improvements
 
+- [ ] Add automated tests using `pytest`
+- [ ] Add more mathematical operations
+- [ ] Improve input validation
+- [ ] Create a GUI version
 
-
-\## Testing
-
-
-
-Tested scenarios:
-
-
-
-\- Positive numbers
-
-\- Negative numbers
-
-\- Decimal numbers
-
-\- Division by zero
-
-\- Invalid menu option
-
-\- Exit option
-
-
-
-All tests passed.
-
-
-
-\---
-
-
-
-\## Future Improvements
-
-
-
-Possible improvements:
-
-
-
-\- Add automated tests using `pytest`
-
-\- Add more mathematical operations
-
-\- Improve input validation
-
-\- Create GUI version
-
-
-
-\---
-
-
-
-\## Lessons Learned
-
-
+## Lessons Learned
 
 During this project I learned:
 
-
-
-\- How to refactor repetitive code into reusable functions.
-
-\- How to separate program responsibilities.
-
-\- How to use a dictionary to map menu options to functions.
-
-\- How to document and test a Python project.
-
+- How to refactor repetitive code into reusable functions.
+- How to separate program responsibilities.
+- How to use a dictionary to map menu options to functions.
+- How to document and test a Python project.
